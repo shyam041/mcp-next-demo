@@ -1,6 +1,6 @@
-import { addNumbers } from "./actions";
-import AddNumbersInput from "./components/addNumbersInput";
+import { addNumbers, multiplyNumbers } from "./actions";
+import MathToolsUI from "./components/addNumbersInput";
 
 export default function Home() {
-  return <AddNumbersInput addNumbers={addNumbers} />;
+  return <MathToolsUI addNumbers={addNumbers} multiplyNumbers={multiplyNumbers} />;
 }

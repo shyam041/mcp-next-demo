@@ -1,8 +1,12 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
-export async function callAddTool(a: number, b: number): Promise<string> {
-  console.log("[Client] Starting callAddTool, a=", a, "b=", b);
+async function callMathTool(
+  toolName: string,
+  a: number,
+  b: number
+): Promise<string> {
+  console.log(`[Client] Starting ${toolName}, a=`, a, "b=", b);
   
   const transport = new StdioClientTransport({
     command: "node",
@@ -25,8 +29,8 @@ export async function callAddTool(a: number, b: number): Promise<string> {
     console.log("[Client] Connected! Sending request...");
 
     // Call the tool
-    const result = await client.callTool({
-      name: "add",
+    const result = await (client as any).callTool({
+      name: toolName,
       arguments: { a, b },
     });
 
@@ -37,4 +41,15 @@ export async function callAddTool(a: number, b: number): Promise<string> {
     console.log("[Client] Closing client...");
     await client.close();
   }
+}
+
+export async function callAddTool(a: number, b: number): Promise<string> {
+  return callMathTool("add", a, b);
+}
+
+export async function callMultiplyTool(
+  a: number,
+  b: number
+): Promise<string> {
+  return callMathTool("multiply", a, b);
 }

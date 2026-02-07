@@ -38,6 +38,18 @@ async function main() {
             required: ["a", "b"],
           },
         },
+        {
+          name: "multiply",
+          description: "Multiply two numbers",
+          inputSchema: {
+            type: "object",
+            properties: {
+              a: { type: "number" },
+              b: { type: "number" },
+            },
+            required: ["a", "b"],
+          },
+        },
       ],
     };
   });
@@ -55,6 +67,27 @@ async function main() {
       console.error(`[MCP Server] Adding ${a} + ${b}`);
       
       const result = String(a + b);
+      console.error(`[MCP Server] Result: ${result}`);
+      
+      return {
+        content: [
+          {
+            type: "text",
+            text: result,
+          },
+        ],
+      };
+    }
+
+    if (request.params.name === "multiply") {
+      const { a, b } = request.params.arguments as {
+        a: number;
+        b: number;
+      };
+
+      console.error(`[MCP Server] Multiplying ${a} * ${b}`);
+      
+      const result = String(a * b);
       console.error(`[MCP Server] Result: ${result}`);
       
       return {
